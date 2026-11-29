@@ -2,7 +2,6 @@
 Import TerminalBench tasks and results.
 """
 
-import json
 import re
 from collections import Counter
 from itertools import count
@@ -168,7 +167,6 @@ def build() -> BuildResult:
     records = []
     trial_indices = Counter()
 
-    summary_threshold = json.loads((psychometrics_root / "meta.json").read_text())["threshold"]
     for row in load_jsonl(psychometrics_root / "responses.jsonl"):
         model, reasoning_effort = standardize_model(row.get("model"))
         scaffold = standardize_scaffold_name(row.get("agent"))
@@ -195,7 +193,6 @@ def build() -> BuildResult:
                     metadata={
                         "raw_source": "agent_psychometrics",
                         "subject_id": row["subject_id"],
-                        "summary_threshold": summary_threshold,
                         "accuracy_headline": row.get("accuracy"),
                         "rank": row.get("rank"),
                     },
