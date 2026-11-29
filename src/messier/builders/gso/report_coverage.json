@@ -1,0 +1,126 @@
+{
+  "missing_task_ids": {
+    "claude-opus-4": [
+      "abetlen__llama-cpp-python-218d361",
+      "abetlen__llama-cpp-python-2bc1d97",
+      "pandas-dev__pandas-2421931",
+      "pandas-dev__pandas-ad3f3f7"
+    ],
+    "claude-opus-4.5": [
+      "abetlen__llama-cpp-python-2bc1d97",
+      "pandas-dev__pandas-2f4c93e",
+      "pandas-dev__pandas-71c94af",
+      "pandas-dev__pandas-81b5f1d",
+      "pandas-dev__pandas-f1211e7"
+    ],
+    "claude-sonnet-4": [
+      "abetlen__llama-cpp-python-218d361",
+      "numpy__numpy-19bfa3f",
+      "numpy__numpy-28706af",
+      "numpy__numpy-ef5e545",
+      "pandas-dev__pandas-c34da50",
+      "pandas-dev__pandas-d377cc9"
+    ],
+    "claude-sonnet-4.5": [
+      "huggingface__tokenizers-fc76ad4",
+      "numpy__numpy-794f474",
+      "pandas-dev__pandas-1c2ad16"
+    ],
+    "gemini-2.5-pro": [
+      "abetlen__llama-cpp-python-218d361",
+      "numpy__numpy-be52f19",
+      "python-pillow__Pillow-63f398b"
+    ],
+    "gemini-3-flash": [
+      "huggingface__tokenizers-fc76ad4",
+      "numpy__numpy-ba89ef9",
+      "pandas-dev__pandas-65bca65",
+      "pandas-dev__pandas-9097263",
+      "python-pillow__Pillow-f854676"
+    ],
+    "glm-4.5": [
+      "numpy__numpy-28706af",
+      "numpy__numpy-382b3ff",
+      "numpy__numpy-5f94eb8",
+      "pandas-dev__pandas-235113e",
+      "pandas-dev__pandas-2421931",
+      "pandas-dev__pandas-2f4c93e",
+      "pandas-dev__pandas-438b957",
+      "uploadcare__pillow-simd-0514e20",
+      "uploadcare__pillow-simd-9e60023"
+    ],
+    "gpt-5": [
+      "numpy__numpy-11a7e2d",
+      "numpy__numpy-ef5e545"
+    ],
+    "gpt-5.1": [
+      "numpy__numpy-19bfa3f",
+      "numpy__numpy-567b57d",
+      "numpy__numpy-5f94eb8",
+      "numpy__numpy-794f474",
+      "numpy__numpy-ba89ef9",
+      "numpy__numpy-cb461ba",
+      "numpy__numpy-eb21b25",
+      "numpy__numpy-ee75c87",
+      "uploadcare__pillow-simd-7511039"
+    ],
+    "gpt-5.2": [
+      "abetlen__llama-cpp-python-218d361",
+      "huggingface__tokenizers-fc76ad4",
+      "numpy__numpy-11a7e2d",
+      "numpy__numpy-2dfd21e",
+      "numpy__numpy-330057f",
+      "numpy__numpy-382b3ff",
+      "numpy__numpy-5f94eb8",
+      "numpy__numpy-8dd6761",
+      "numpy__numpy-b862e4f",
+      "numpy__numpy-be52f19",
+      "numpy__numpy-cb461ba",
+      "numpy__numpy-eb21b25",
+      "pandas-dev__pandas-2278923",
+      "pandas-dev__pandas-bfaf917",
+      "uploadcare__pillow-simd-7511039"
+    ],
+    "kimi-k2": [
+      "numpy__numpy-eb21b25"
+    ],
+    "o3": [
+      "huggingface__datasets-ef3b5dd",
+      "huggingface__tokenizers-bfd9cde",
+      "numpy__numpy-11a7e2d",
+      "numpy__numpy-28706af",
+      "numpy__numpy-382b3ff",
+      "numpy__numpy-567b57d",
+      "numpy__numpy-5f94eb8",
+      "numpy__numpy-780799b",
+      "numpy__numpy-8dd6761",
+      "numpy__numpy-905d37e",
+      "numpy__numpy-b862e4f",
+      "numpy__numpy-ba89ef9",
+      "numpy__numpy-be52f19",
+      "pandas-dev__pandas-2278923",
+      "pandas-dev__pandas-233bd83",
+      "pandas-dev__pandas-235113e",
+      "pandas-dev__pandas-2a08b05",
+      "pandas-dev__pandas-2f4c93e",
+      "pandas-dev__pandas-5d82d8b",
+      "pandas-dev__pandas-65bca65",
+      "pandas-dev__pandas-84aca21",
+      "pandas-dev__pandas-9a6c8f0",
+      "pandas-dev__pandas-c6cf37a",
+      "pandas-dev__pandas-ccca5df",
+      "pandas-dev__pandas-f1211e7",
+      "pandas-dev__pandas-fd43d4b",
+      "pydantic__pydantic-ac9e6ee",
+      "python-pillow__Pillow-63f398b",
+      "uploadcare__pillow-simd-0514e20",
+      "uploadcare__pillow-simd-7511039"
+    ],
+    "qwen3-coder": [
+      "pydantic__pydantic-4a09447",
+      "uploadcare__pillow-simd-b4045cf"
+    ]
+  },
+  "reports_revision": "b9df1ebc3a588dc37b88bc1b2d649b7420c207fa",
+  "responses_sha256": "011c7523795bfc88976d0e9d60ac3a040a35993be491561eb1d1d7fcb8dc1732"
+}
