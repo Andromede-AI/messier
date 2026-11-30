@@ -4,6 +4,7 @@ Import SWE-bench Pro tasks and results.
 
 import json
 from collections import Counter
+from collections.abc import Iterator
 import pandas as pd
 from ..benchmarks import REPO_DESCRIPTIONS
 from ..standardize import format_agent_id, standardize_model, standardize_scaffold_name
@@ -88,8 +89,7 @@ def build() -> BuildResult:
     ]
 
     records = []
-    for row in load_jsonl(RAW / "agent_psychometrics" / "swebench_pro" / "responses.jsonl"):
-        subject_id = row["subject_id"]
+    for subject_id, responses in _psychometrics_responses():
         match = AP_SUBJECT_RE.match(subject_id)
         raw_model = match.group("model").strip() if match else subject_id
         model, reasoning_effort = standardize_model(raw_model)
@@ -97,7 +97,7 @@ def build() -> BuildResult:
         agent_id = format_agent_id(model, scaffold, reasoning_effort)
         model_date = resolve_model_date(raw_model)
 
-        for task_id, score in row["responses"].items():
+        for task_id, score in responses.items():
             records.append(
                 Record(
                     benchmark="swebench_pro",
@@ -204,14 +204,13 @@ def trajectories():
         for row in load_jsonl(RAW / "swebench_pro" / "tasks.jsonl")
     }
     trial_indices = Counter()
-    response_path = RAW / "agent_psychometrics" / "swebench_pro" / "responses.jsonl"
-    for row in load_jsonl(response_path):
-        match = AP_SUBJECT_RE.match(row["subject_id"])
-        raw_model = match.group("model").strip() if match else row["subject_id"]
+    for subject_id, responses in _psychometrics_responses():
+        match = AP_SUBJECT_RE.match(subject_id)
+        raw_model = match.group("model").strip() if match else subject_id
         model, reasoning_effort = standardize_model(raw_model)
         scaffold = standardize_scaffold_name("swe-agent")
         agent_id = format_agent_id(model, scaffold, reasoning_effort)
-        for task_id in row["responses"]:
+        for task_id in responses:
             trial_indices[(agent_id, task_id)] += 1
 
     root = RAW / "swebench_pro_traj"
@@ -256,6 +255,22 @@ def trajectories():
 
 
 # helpers
+
+def _psychometrics_responses() -> Iterator[tuple[str, dict[str, int]]]:
+    root = RAW / "agent_psychometrics" / "swebench_pro"
+    model_column, task_column = "metadata.model_name", "metadata.instance_id"
+    runs = pd.read_csv(root / "swe-bench-pro.csv", usecols=[model_column, task_column])
+    observed = set(zip(runs[model_column].str.strip(), runs[task_column].str.strip().map(_normalize_id)))
+
+    # The response matrix fills missing runs with zeros.
+    for row in load_jsonl(root / "responses.jsonl"):
+        subject_id = row["subject_id"]
+        yield subject_id, {
+            task_id: score
+            for task_id, score in row["responses"].items()
+            if (subject_id, _normalize_id(task_id)) in observed
+        }
+
 
 def _normalize_id(instance_id: str) -> str:
     normalized = instance_id.removeprefix("instance_")
