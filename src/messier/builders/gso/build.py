@@ -3,6 +3,9 @@ Import GSO software tasks and model results.
 """
 
 import json
+from collections.abc import Iterator
+from hashlib import sha256
+from pathlib import Path
 from ..benchmarks import REPO_DESCRIPTIONS
 from ..standardize import format_agent_id, standardize_model, standardize_scaffold_name
 from ..dates import resolve_task_date, to_iso_date
@@ -23,6 +26,18 @@ from ...models import (
 )
 
 # each GSO task uses one test-based verifier
+
+def recorded_responses() -> Iterator[tuple[str, dict[str, int]]]:
+    response_path = RAW / "agent_psychometrics" / "gso" / "responses.jsonl"
+    coverage = json.loads(Path(__file__).with_name("report_coverage.json").read_text())
+    if sha256(response_path.read_bytes()).hexdigest() != coverage["responses_sha256"]:
+        raise ValueError("GSO responses changed; regenerate report_coverage.json from the source reports")
+
+    for row in load_jsonl(response_path):
+        subject = row["subject_id"]
+        missing = set(coverage["missing_task_ids"].get(subject, []))
+        yield subject, {task: score for task, score in row["responses"].items() if task not in missing}
+
 
 def build() -> BuildResult:
     task_rows = load_jsonl(RAW / "gso" / "tasks.jsonl")
@@ -124,14 +139,12 @@ def build() -> BuildResult:
     # we assign the shared OpenHands scaffold to every submission
     scaffold = standardize_scaffold_name("openhands")
     records = []
-    response_path = RAW / "agent_psychometrics" / "gso" / "responses.jsonl"
-    for row in load_jsonl(response_path):
-        raw_model = row["subject_id"]
+    for raw_model, responses in recorded_responses():
         model, reasoning_effort = standardize_model(raw_model)
         agent_id = format_agent_id(model, scaffold, reasoning_effort)
         model_date = to_iso_date(model_dates.get(raw_model))
 
-        for task_id, score in row["responses"].items():
+        for task_id, score in responses.items():
             records.append(
                 Record(
                     benchmark="gso",
@@ -154,11 +167,10 @@ def trajectories():
     model_dates = json.loads((RAW / "agent_psychometrics" / "gso" / "agent_dates.json").read_text())
     scaffold = standardize_scaffold_name("openhands")
     record_keys = set()
-    response_path = RAW / "agent_psychometrics" / "gso" / "responses.jsonl"
-    for row in load_jsonl(response_path):
-        model, reasoning_effort = standardize_model(row["subject_id"])
+    for raw_model, responses in recorded_responses():
+        model, reasoning_effort = standardize_model(raw_model)
         agent_id = format_agent_id(model, scaffold, reasoning_effort)
-        for task_id in row["responses"]:
+        for task_id in responses:
             record_keys.add((task_id, agent_id))
     trajectory_root = RAW / "gso" / "trajectories"
     if not trajectory_root.exists():
