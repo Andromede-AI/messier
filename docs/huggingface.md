@@ -63,13 +63,13 @@ As agent systems and evaluations evolve, keeping track of their progress is incr
 <table align="center">
   <tr>
     <td align="center"><strong>31</strong><br>Benchmarks</td>
-    <td align="center"><strong>734</strong><br>Agents</td>
+    <td align="center"><strong>735</strong><br>Agents</td>
     <td align="center"><strong>11,999</strong><br>Tasks</td>
   </tr>
   <tr>
     <td align="center"><strong>72,000</strong><br>Verifiers</td>
-    <td align="center"><strong>904,051</strong><br>Records</td>
-    <td align="center"><strong>119,482</strong><br>Trajectories</td>
+    <td align="center"><strong>893,046</strong><br>Records</td>
+    <td align="center"><strong>114,530</strong><br>Trajectories</td>
   </tr>
 </table>
 
@@ -88,6 +88,7 @@ The release is organized into five JSONL tables and a directory of task files:
 
 
 ## News
+- **[01/12/2026]** 🌘 This release corrects trial counts and model identifiers in TerminalBench, SWE-bench, and GSO.
 - **[09/11/2026]** 🌗 This release corrects the treatment of non-scorable attempts in Harbor evaluations.
 - **[05/10/2026]** 🌖 We release the first public version of MESSIER.
 - **[26/10/2026]** 🌕 We will present MESSIER at the EMNLP 2026 Main Conference.
